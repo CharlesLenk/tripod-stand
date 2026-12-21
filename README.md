@@ -7,7 +7,7 @@ I saw a welded wire version of this stand for sale, but I wanted something that 
 ![](images/with_plant.jpg)
 ![](images/big_and_small.jpg)
 
-# Printing
+## Printing
 
 This model is designed to be printed on a standard consumer grade FDM printer using any standard filament such as PLA.
 
@@ -16,16 +16,21 @@ the print bed. For the cleanest results, use snug supports and paint the support
 
 ![](images/supports.png)
 
-# Models in this Project
+## Dimensions
+
+This design is parametric. The included export script will export the stand in 50mm, 65mm, and 80mm sizes by default.
+The size indicates the approximate width of the legs. The size can be adjusted in the export script, or by updating
+`default_width` in `tripod stand.scad`.
+
+## Models in this Project
 
 |Image|Name|File|Description|
 |-|-|-|-|
 |![](images/model.png)|`tripod_stand`|`tripod stand.scad`|The tripod stand.|
 
-# Dimensions
+## More Projects
 
-This design is parametric. The included export script will export the stand in 50mm, 65mm, and 80mm sizes by default.
-The size indicates the max width of the legs.
+If you're interested in more of my projects, you can find them on my website, [Mostly Useful Stuff](https://mostlyusefulstuff.com).
 
 # Project Setup for Local Editing
 
@@ -59,6 +64,8 @@ The `export.py` script depends on SCAD Export. To set up SCAD Export and run the
 
 ### 2. Exporting Manually
 
-The `export map.scad` file contains an `if/else` condition where the call to generate each model can be seen. You can
-either write OpenSCAD code using these calls to build up a print plate, or the model "name" can be manually edited to
-select each model, which can then be rendered and exported through the OpenSCAD UI like any other project.
+1. Open `export map.scad` in OpenSCAD. This is the file that's used by the export script, and has a reference to the models in the project. For more advanced control over the model, or if no `export map.scad` exists in the project, the project `.scad` files can be used instead.
+2. Set `name` at the top of `export map.scad` to the model to export, for example `name = "example_model";`. The available names
+are listed in the `if/else` block in the same file.
+3. If the file has other variables at the top, such as a size, set those to the values you want.
+4. Using OpenSCAD's menu options, render the model, then export it.
