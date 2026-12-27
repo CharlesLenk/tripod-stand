@@ -1,8 +1,8 @@
 # Tripod Stand
 
-A wireframe tripod stand for displaying small objects like air plants.
-
-I saw a welded wire version of this stand for sale, but I wanted something that I could easily adjust to different sizes and shapes of plant. The model is parametric, and the size, angles, and wire width can all be adjusted independently.
+A wireframe tripod stand for displaying small objects like air plants. For more about this design and links to model
+files, see it on my website:
+[Mostly Useful Stuff](https://mostlyusefulstuff.com/project/tripod-stand).
 
 ![](images/with_plant.jpg)
 ![](images/big_and_small.jpg)
@@ -28,10 +28,6 @@ The size indicates the approximate width of the legs. The size can be adjusted i
 |-|-|-|-|
 |![](images/model.png)|`tripod_stand`|`tripod stand.scad`|The tripod stand.|
 
-## More Projects
-
-If you're interested in more of my projects, you can find them on my website, [Mostly Useful Stuff](https://mostlyusefulstuff.com).
-
 # Project Setup for Local Editing
 
 Everything below this point is only relevant if you want to download this project and make edits.
@@ -51,11 +47,11 @@ If you've already cloned the project, run this command in the project root to pu
 
 There are two options for exporting the models:
 
-1. Through the provided [SCAD Export](https://github.com/CharlesLenk/scad_export) script.
+1. Through the provided [SCAD Export](https://github.com/CharlesLenk/scad-export) script.
 2. Manually through the [OpenSCAD](https://openscad.org/) UI.
 
-As of 2024, the OpenSCAD development preview uses a new rendering engine called Manifold. Using the development preview
-with Manifold will render the models many times faster, regardless of how you export this project.
+Using a version of OpenSCAD with the Manifold rendering engine enabled is recommended. Manifold renders the models many
+times faster than the older CGAL engine, regardless of how you export this project.
 
 ### 1. Exporting with the Script
 
@@ -64,8 +60,10 @@ The `export.py` script depends on SCAD Export. To set up SCAD Export and run the
 
 ### 2. Exporting Manually
 
-1. Open `export map.scad` in OpenSCAD. This is the file that's used by the export script, and has a reference to the models in the project. For more advanced control over the model, or if no `export map.scad` exists in the project, the project `.scad` files can be used instead.
-2. Set `name` at the top of `export map.scad` to the model to export, for example `name = "example_model";`. The available names
-are listed in the `if/else` block in the same file.
+1. Open `export map.scad` in OpenSCAD. This is the file that's used by the export script, and has a reference to the
+models in the project. For more advanced control over the model, or if no `export map.scad` exists in the project, the
+project `.scad` files can be used instead.
+2. Set `name` at the top of `export map.scad` to the model to export, for example `name = "example_model";`. The
+available names are listed in the `if/else` block in the same file.
 3. If the file has other variables at the top, such as a size, set those to the values you want.
 4. Using OpenSCAD's menu options, render the model, then export it.
